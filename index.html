@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collapse — CLP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0D0D0D;
+      --white: #FFFFFF;
+      --gray: #6B6B6B;
+      --gray-light: #E8E8E8;
+      --gray-bg: #F5F5F5;
+      --blue: #1A3AFF;
+      --blue-dim: rgba(26,58,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .nav-logo {
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--black); }
+
+    .nav-cta {
+      background: var(--black);
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--blue) !important; color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: 'CLP';
+      position: absolute;
+      right: -2%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(180px, 28vw, 400px);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: var(--gray-light);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(56px, 9vw, 128px);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      max-width: 820px;
+      color: var(--black);
+    }
+
+    .hero-title .accent {
+      color: var(--blue);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 1.6vw, 20px);
+      font-weight: 400;
+      color: var(--gray);
+      max-width: 480px;
+      line-height: 1.65;
+      margin-top: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 16px 36px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--black);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 16px 28px;
+      border: 1.5px solid var(--gray-light);
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover { border-color: var(--black); transform: translateY(-1px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid var(--gray-light);
+      flex-wrap: wrap;
+    }
+
+    .stat-item {}
+
+    .stat-value {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0 40px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .ticker-item .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .ticker-up { color: #00C853; }
+    .ticker-down { color: #FF3D3D; }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 120px 48px;
+      background: var(--white);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 72px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      max-width: 520px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 340px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--gray-light);
+      border: 1px solid var(--gray-light);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .feature-card {
+      background: var(--white);
+      padding: 48px 40px;
+      transition: background 0.2s;
+    }
+
+    .feature-card:hover {
+      background: var(--gray-bg);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue-dim);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+      color: var(--blue);
+    }
+
+    .feature-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .feature-text {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.68;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 100px 48px;
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 110%, rgba(26,58,255,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 20px;
+    }
+
+    .cta-title {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .cta-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.55);
+      max-width: 420px;
+      margin: 0 auto 48px;
+      line-height: 1.65;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--black);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-white:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 16px 28px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-weight: 900;
+      font-size: 17px;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .footer-logo span { color: var(--blue); }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 24px 64px; }
+      .hero::before { font-size: 40vw; right: -5%; opacity: 0.6; }
+      .features { padding: 80px 24px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .cta-section { padding: 80px 24px; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-inner { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Collapse<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#whitepaper">Whitepaper</a></li>
+    <li><a href="#" class="nav-cta">Buy CLP</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">Collapse Protocol — CLP</p>
+  <h1 class="hero-title">
+    The end of <br>
+    <span class="accent">old finance.</span>
+  </h1>
+  <p class="hero-sub">
+    Collapse is a decentralised protocol built for the next generation of value transfer — fast, transparent, and structurally sound.
+  </p>
+  <div class="hero-actions">
+    <a href="#" class="btn-primary">
+      Buy CLP
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+    <a href="#" class="btn-secondary">Read Whitepaper</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-value">$0.0042</div>
+      <div class="stat-label">Current Price</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">1B</div>
+      <div class="stat-label">Total Supply</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">18K+</div>
+      <div class="stat-label">Holders</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">$2.4M</div>
+      <div class="stat-label">Market Cap</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="dot"></span> CLP / USDT <span class="ticker-up">▲ 4.2%</span></span>
+    <span class="ticker-item"><span class="dot"></span> CLP / BTC <span class="ticker-up">▲ 1.8%</span></span>
+    <span class="ticker-item"><span class="dot"></span> CLP / ETH <span class="ticker-down">▼ 0.6%</span></span>
+    <span class="ticker-item"><span class="dot"></span> Volume 24h — $184,320</span>
+    <span class="ticker-item"><span class="dot"></span> Holders — 18,241</span>
+    <span class="ticker-item"><span class="dot"></span> Transactions — 94K</span>
+    <!-- duplicate for loop -->
+    <span class="ticker-item"><span class="dot"></span> CLP / USDT <span class="ticker-up">▲ 4.2%</span></span>
+    <span class="ticker-item"><span class="dot"></span> CLP / BTC <span class="ticker-up">▲ 1.8%</span></span>
+    <span class="ticker-item"><span class="dot"></span> CLP / ETH <span class="ticker-down">▼ 0.6%</span></span>
+    <span class="ticker-item"><span class="dot"></span> Volume 24h — $184,320</span>
+    <span class="ticker-item"><span class="dot"></span> Holders — 18,241</span>
+    <span class="ticker-item"><span class="dot"></span> Transactions — 94K</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Why Collapse</p>
+      <h2 class="section-title">Built different.<br>By design.</h2>
+    </div>
+    <p class="section-desc">Three core pillars that separate CLP from every other protocol on the market today.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <h3 class="feature-title">Sub-second settlement</h3>
+      <p class="feature-text">Transactions confirm in under 400ms on average. No waiting, no uncertainty — just instant, verifiable finality on every transfer.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <h3 class="feature-title">Audited & transparent</h3>
+      <p class="feature-text">Smart contracts independently audited by three firms. All on-chain activity is publicly verifiable. No hidden mechanics, no surprises.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <h3 class="feature-title">Community governed</h3>
+      <p class="feature-text">CLP holders vote on every major protocol decision — from fee structures to development priorities. Power belongs to the network.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="about">
+  <p class="cta-label">Get started today</p>
+  <h2 class="cta-title">Ready to hold<br>the future?</h2>
+  <p class="cta-sub">Join thousands of early holders building positions before the next phase of Collapse Protocol launches.</p>
+  <div class="cta-actions">
+    <a href="#" class="btn-white">Buy CLP now</a>
+    <a href="#" class="btn-ghost">Read the whitepaper</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Collapse<span>.</span></div>
+  <div class="footer-links">
+    <a href="#">Twitter</a>
+    <a href="#">Telegram</a>
+    <a href="#">Discord</a>
+    <a href="#">GitHub</a>
+  </div>
+  <p class="footer-copy">© 2026 Collapse Protocol. Not financial advice.</p>
+</footer>
+
+</body>
+</html>
